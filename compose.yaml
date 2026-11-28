@@ -1,0 +1,68 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: birarada
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Generate the local .env file using README.md}"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "birarada"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    image: postgres:17-alpine
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: "postgresql://postgres:${POSTGRES_PASSWORD:?Generate the local .env file using README.md}@db:5432/birarada"
+      BIRARADA_ACCOUNT_PASSWORD: "${BIRARADA_ACCOUNT_PASSWORD:?Generate the local .env file using README.md}"
+      BIRARADA_REST_PASSWORD: "${BIRARADA_REST_PASSWORD:?Generate the local .env file using README.md}"
+    volumes:
+      - ./postgres:/workspace/postgres:ro
+    entrypoint: ["/bin/sh", "/workspace/postgres/migrate.sh"]
+
+  rest:
+    image: postgrest/postgrest:v16.6
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      PGRST_DB_URI: "postgresql://birarada_rest:${BIRARADA_REST_PASSWORD:?Generate the local .env file using README.md}@db:5432/birarada"
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_AUD: birarada
+      PGRST_JWT_SECRET: "${POSTGREST_JWT_SECRET:?Generate the local .env file using README.md}"
+
+  app:
+    build: .
+    depends_on:
+      rest:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${BIRARADA_PORT:-3000}:3000"
+    environment:
+      APP_URL: "http://127.0.0.1:${BIRARADA_PORT:-3000}"
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?Generate the local .env file using README.md}"
+      DATABASE_URL: "postgresql://birarada_account:${BIRARADA_ACCOUNT_PASSWORD:?Generate the local .env file using README.md}@db:5432/birarada"
+      POSTGREST_URL: "http://rest:3000"
+      POSTGREST_JWT_SECRET: "${POSTGREST_JWT_SECRET:?Generate the local .env file using README.md}"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - >-
+          Promise.all([fetch('http://127.0.0.1:3000/sign-in'), fetch(process.env.POSTGREST_URL)])
+          .then(responses => process.exit(responses.every(response => response.ok) ? 0 : 1))
+          .catch(() => process.exit(1))
+      interval: 5s
+      timeout: 4s
+      retries: 12
+      start_period: 10s
+
+volumes:
+  postgres-data:
