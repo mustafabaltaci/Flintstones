@@ -1,0 +1,133 @@
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm 18mm;
+  /* Each report sets its own @bottom-left footer text. */
+  @bottom-right {
+    content: counter(page);
+    font: 8pt Arial, Helvetica, sans-serif;
+    color: #000;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 9.5pt;
+  line-height: 1.42;
+  color: #000;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body { margin: 0; }
+
+.course-code {
+  font-size: 9pt;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  color: #000;
+  margin: 0;
+}
+
+.course-name {
+  font-size: 9pt;
+  color: #000;
+  margin: 1pt 0 0;
+}
+
+.group {
+  font-size: 9pt;
+  color: #000;
+  margin: 1pt 0 10pt;
+}
+
+h1 {
+  font-size: 16pt;
+  line-height: 1.2;
+  margin: 0 0 8pt;
+  padding-bottom: 6pt;
+  border-bottom: 1.5pt solid #000;
+}
+
+.meta { margin: 0 0 12pt; }
+.meta p { margin: 0 0 2pt; display: grid; grid-template-columns: 82pt 1fr; }
+
+h2 {
+  font-size: 11.5pt;
+  color: #000;
+  margin: 14pt 0 5pt;
+  break-after: avoid;
+}
+
+p { margin: 0 0 6pt; }
+
+ul { margin: 0 0 6pt; padding-left: 14pt; }
+li { margin-bottom: 2pt; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4pt 0 9pt;
+  font-size: 8.8pt;
+  line-height: 1.35;
+}
+
+th, td {
+  border: 0.6pt solid #000;
+  padding: 4pt 5pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #fff;
+  font-weight: bold;
+  border-bottom: 1.4pt solid #000;
+}
+
+tr { break-inside: avoid; }
+thead { display: table-header-group; }
+
+td.id { white-space: nowrap; font-weight: bold; }
+
+code, .path {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8.3pt;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  font-size: 8.8pt;
+  color: #000;
+}
+
+.period { margin: 0 0 4pt; }
+
+.page-break { break-before: page; }
+
+.diagram {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin: 6pt 0 10pt;
+}
+
+.diagram .box {
+  flex: 1;
+  border: 0.8pt solid #000;
+  background: #fff;
+  padding: 6pt;
+  text-align: center;
+}
+
+.diagram .box b { display: block; margin-bottom: 2pt; }
+
+.diagram .arrow {
+  width: 26pt;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13pt;
+  color: #000;
+}

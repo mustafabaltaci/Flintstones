@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report 4 - Implementation and Version Control</title>
+<meta name="author" content="Flintstones">
+<link rel="stylesheet" href="style.css">
+<style>
+@page { @bottom-left { content: "Birarada - Flintstones | Report 4"; font: 8pt Arial, Helvetica, sans-serif; color: #000; } }
+</style>
+</head>
+<body>
+
+<p class="course-code">SEN0421</p>
+<p class="course-name">Software Development with Standards</p>
+<p class="group">Group Flintstones · Birarada</p>
+
+<h1>Report 4 - Implementation and Version Control</h1>
+
+<div class="meta">
+  <p><b>Report date</b> <span>10 November 2026</span></p>
+  <p><b>Team</b> <span>Mustafa Baltacı (2000003318), Umut Berke Şenyayla (2000002240), Ezgi Sude Şeker (2100004840), Ahmet Enes Çetinkaya (2100005454), Yiğit Talha Dinç (2200005202)</span></p>
+</div>
+
+<h2>1. Implementation baseline</h2>
+<p>The reviewed codebase contains a bilingual community and group-formation prototype. It lives in the team's local prototype repository, whose Git history starts with a single baseline import, <code>bb312e9</code>, dated 29 September 2026; this import brought in the early prototype mentioned in Report 1. The paths below refer to that repository. The inventory lists the behavior present in the reviewed source.</p>
+<table>
+  <thead><tr><th style="width:24%">Requirement</th><th style="width:38%">Implemented behavior in the reviewed source</th><th>Repository evidence</th></tr></thead>
+  <tbody>
+    <tr><td>FR-COM-01, FR-GRP-01</td><td>Standard and custom community setup, typed group creation, configurable capacity and required questions.</td><td><span class="path">api/communities/route.ts</span> and <span class="path">api/communities/[communityId]/groups/route.ts</span> under <span class="path">site/src/app</span></td></tr>
+    <tr><td>FR-COM-02, FR-GRP-02</td><td>Token-based previews, community join and review, direct open join, leader review and group invitation acceptance.</td><td><span class="path">api/communities/join/route.ts</span>, the community join-requests route and <span class="path">api/groups/invitation/route.ts</span></td></tr>
+    <tr><td>FR-GRP-03, FR-GRP-04</td><td>Capacity and membership checks in the join flow. The database schema stores one current group reference per community member.</td><td>Join-request, admission-mode and community manager migrations under <span class="path">site/supabase/migrations</span></td></tr>
+    <tr><td>FR-WSP-01</td><td>Group board, card movement and configurable workspaces for tasks, events and meeting notes.</td><td><span class="path">api/groups/[groupId]/board/route.ts</span>, <span class="path">api/groups/[groupId]/workspaces/route.ts</span> and workspace migrations</td></tr>
+    <tr><td>NFR-PRV-01, NFR-UX-01</td><td>Scoped invite data, role-aware server routes and responsive English and Turkish interfaces.</td><td>Invite preview migration, locale routes and community CSS modules</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Engineering and release evidence</h2>
+<p>The app uses Next.js, React and TypeScript. ESLint is configured with the Next.js Core Web Vitals and TypeScript presets. <code>package.json</code> declares version 0.1.0 and <code>package-lock.json</code> records dependency resolution. Timestamped migrations record the evolution of the database schema. No version tag has been created yet; Section 4 describes the record planned for the demo release.</p>
+
+<h2>3. Verification and remaining work</h2>
+<p>The lint, type-checking and public-route checks were rerun on 14 November 2026, after this report's date, so that the table shows their latest result.</p>
+<table>
+  <thead><tr><th style="width:24%">Check</th><th style="width:38%">Evidence date and result</th><th>Coverage</th></tr></thead>
+  <tbody>
+    <tr><td><code>npm run lint</code></td><td>14 November 2026 · exit 0, no diagnostics.</td><td>Static lint checks on the local working copy.</td></tr>
+    <tr><td><code>tsc --noEmit --incremental false</code></td><td>14 November 2026 · exit 0, no diagnostics.</td><td>Type checking on the local working copy.</td></tr>
+    <tr><td><code>npm run build</code></td><td>September 2026 · success recorded in the implementation audit.</td><td>Historical production build evidence for the audited snapshot.</td></tr>
+    <tr><td>Public site availability</td><td>14 November 2026 · <code>/</code>, <code>/tr</code>, <code>/privacy</code> and <code>/terms</code> each returned HTTP 200.</td><td>Public route availability on the deployed prototype.</td></tr>
+  </tbody>
+</table>
+<table>
+  <thead><tr><th style="width:24%">Open item</th><th>Evidence needed</th></tr></thead>
+  <tbody>
+    <tr><td>Group admission and manager assignment</td><td>Signed-in tests for open, approval and invite-only paths. Exercise concurrent attempts for the last seat, including manager assignment, and record final membership.</td></tr>
+    <tr><td>Workspace and profile permissions</td><td>Test ordinary members, leaders, managers and accounts from another community. Compare returned data with the access design in Report 3.</td></tr>
+    <tr><td>Notification delivery</td><td>Verify one group request and one decision email with test accounts and record receipt.</td></tr>
+    <tr><td>Demo release</td><td>Record the exact source revision and deployed build, then run the final acceptance and smoke checks on that build.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Versioning approach</h2>
+<p>Semantic Versioning 2.0.0 provides the reference for interpreting 0.1.0 as an initial-development version. For the demo release, the proposed record includes the Git revision, package version, deployment identifier, migration set and verification results. A tag on the verified revision and a short change summary would make the demo reproducible.</p>
+
+<h2 class="page-break">5. Tasks for the next two weeks</h2>
+<p class="period"><b>Planned work period</b> 11 to 24 November 2026</p>
+<p class="note">T-numbers identify the acceptance scenarios that Report 5 records: T-06 setup and invitation, T-07 group admission, T-08 concurrency, T-09 profile visibility, T-10 group board, T-11 mobile and keyboard, T-12 email notifications.</p>
+<table>
+  <thead><tr><th style="width:22%">Team member</th><th>Planned task</th><th style="width:27%">Expected output</th></tr></thead>
+  <tbody>
+    <tr><td>Mustafa Baltacı</td><td>Record the demo's Git revision, package version and deployment identifier. Repeat basic access checks on that build.</td><td>Demo release record and basic check results</td></tr>
+    <tr><td>Umut Berke Şenyayla</td><td>Run T-06 and T-07 for setup, invitations and group admission. Also check the default 2-5 capacity limits and group naming or numbering rules.</td><td>Acceptance results linked to requirements</td></tr>
+    <tr><td>Ezgi Sude Şeker</td><td>For T-11, exercise core flows in both languages at 360 CSS pixels and using only the keyboard. Review the demo steps.</td><td>Mobile and keyboard check results and demo notes</td></tr>
+    <tr><td>Ahmet Enes Çetinkaya</td><td>Run T-08 for last-seat contention, simultaneous joins to two groups and manager assignment. Record membership and capacity outcomes.</td><td>Concurrency results and any defect records</td></tr>
+    <tr><td>Yiğit Talha Dinç</td><td>Run T-09, T-10 and T-12 for profile and board permissions and notification delivery. Compile test evidence for Report 5.</td><td>Role and email test results, evidence and defect list</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
