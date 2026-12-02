@@ -1,3 +1,13 @@
+Group: Flintstones
+
+Members:
+
+- Mustafa Baltacı (2000003318)
+- Umut Berke Şenyayla (2000002240)
+- Ezgi Sude Şeker (2100004840)
+- Ahmet Enes Çetinkaya (2100005454)
+- Yiğit Talha Dinç (2200005202)
+
 # Birarada · Flintstones
 
 Birarada is a community and group coordination app. Organizers can create communities, invite participants, form groups, and manage membership. Groups can collaborate on a shared task board.
