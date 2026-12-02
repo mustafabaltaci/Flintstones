@@ -2,6 +2,20 @@
 
 Birarada is a community and group coordination app. Organizers can create communities, invite participants, form groups, and manage membership. Groups can collaborate on a shared task board.
 
+The hosted prototype runs at [birarada.sigungames.com](https://birarada.sigungames.com).
+
+## Course reports
+
+The five SEN0421 Software Development with Standards reports are in [`reports/`](reports/):
+
+1. [Project Proposal and Team Introduction](reports/Flintstones_Report1_Project_Proposal.pdf)
+2. [Requirements and Acceptance Criteria](reports/Flintstones_Report2_Requirements.pdf)
+3. [UX, Architecture and Data Design](reports/Flintstones_Report3_Design_and_Architecture.pdf)
+4. [Implementation and Version Control](reports/Flintstones_Report4_Implementation.pdf)
+5. [Testing, Quality and Demo](reports/Flintstones_Report5_Testing_Quality_and_Demo.pdf)
+
+Their HTML sources are in [`reports/source/`](reports/source/). To rebuild the PDFs after editing a source, run `bash reports/source/build.sh` with Chrome or Chromium installed.
+
 ## Run locally
 
 Clone this repository or open an existing checkout, then run the commands from its root. Use Docker Desktop or Docker Engine with the Compose plugin and an internet connection for the first build. The stack runs Next.js, Better Auth, PostgreSQL, and PostgREST. It generates its own local credentials and applies the database migrations automatically.

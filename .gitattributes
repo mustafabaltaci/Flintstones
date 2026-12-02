@@ -23,6 +23,9 @@
 *.ico binary
 *.svg text eol=lf
 
+# Documents
+*.pdf binary
+
 # Fonts
 *.woff binary
 *.woff2 binary

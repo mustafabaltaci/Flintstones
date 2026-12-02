@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report 2 - Requirements and Acceptance Criteria</title>
+<meta name="author" content="Flintstones">
+<link rel="stylesheet" href="style.css">
+<style>
+@page { @bottom-left { content: "Birarada - Flintstones | Report 2"; font: 8pt Arial, Helvetica, sans-serif; color: #000; } }
+</style>
+</head>
+<body>
+
+<p class="course-code">SEN0421</p>
+<p class="course-name">Software Development with Standards</p>
+<p class="group">Group Flintstones · Birarada</p>
+
+<h1>Report 2 - Requirements and Acceptance Criteria</h1>
+
+<div class="meta">
+  <p><b>Report date</b> <span>13 October 2026</span></p>
+  <p><b>Team</b> <span>Mustafa Baltacı (2000003318), Umut Berke Şenyayla (2000002240), Ezgi Sude Şeker (2100004840), Ahmet Enes Çetinkaya (2100005454), Yiğit Talha Dinç (2200005202)</span></p>
+</div>
+
+<h2>1. Scope and user needs</h2>
+<p>Birarada helps a community organizer set up a space where members can form or join groups. An organizer needs a quick setup path for a simple activity and control over group types and rules for a larger community. Participants need to understand the terms of joining, find available groups and see the outcome of a request. Group leaders need to manage admissions without exceeding capacity.</p>
+<p>This report records the requirements derived from the project scope, the user flows and the team's recorded decisions. The original problem statement remains a working assumption pending user interviews or a survey.</p>
+
+<h2>2. Core functional requirements</h2>
+<table>
+  <thead><tr><th style="width:13%">ID</th><th style="width:35%">User story and requirement</th><th>Acceptance criterion</th></tr></thead>
+  <tbody>
+    <tr><td class="id">FR-COM-01</td><td>As an organizer, I can save a community using standard or custom setup.</td><td>Standard setup creates one type with editable defaults of 2 minimum and 5 maximum members. Custom setup saves at least two types with separate capacity, naming and question settings.</td></tr>
+    <tr><td class="id">FR-COM-02</td><td>As an invitee, I can preview the community and complete joining after sign-in.</td><td>An anonymous visitor opens a valid invite. Joining prompts sign-in and returns the visitor to the invite. An approval-based community creates a pending request until it is accepted.</td></tr>
+    <tr><td class="id">FR-GRP-01</td><td>As a member, I can create a group under a defined type.</td><td>A required type question blocks submission when empty. A type with naming enabled requires a group name. A numbered type receives a community sequence number.</td></tr>
+    <tr><td class="id">FR-GRP-02</td><td>As a leader, I can choose open, approval-based or invite-only admission.</td><td>A valid open join creates membership immediately. Approval creates a pending request. An invite-only group requires a valid invitation.</td></tr>
+    <tr><td class="id">FR-GRP-03</td><td>As a leader, I can rely on the group's capacity limit.</td><td>Two eligible users compete for one remaining seat. At most one is admitted, the member count stays within the maximum and new joins are blocked once full.</td></tr>
+    <tr><td class="id">FR-GRP-04</td><td>As a participant, I can belong to at most one group per community.</td><td>The same unassigned member submits two eligible open joins concurrently. Exactly one membership is recorded when both groups have room.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Quality requirements and extension scope</h2>
+<table>
+  <thead><tr><th style="width:13%">ID</th><th style="width:35%">Requirement</th><th>Acceptance criterion</th></tr></thead>
+  <tbody>
+    <tr><td class="id">NFR-PRV-01</td><td>Limit profile and answer visibility to the intended community and keep account email private.</td><td>A member of the relevant community can see the profile answers of adult members. An outsider and an anonymous invite visitor cannot retrieve those answers. Account email is absent from other members' profile views.</td></tr>
+    <tr><td class="id">NFR-UX-01</td><td>Keep the core setup, invite and group flows usable on a phone and with a keyboard.</td><td>At a 360 CSS-pixel viewport, the core flows can be completed without horizontal page scrolling. In a keyboard-only run, focus stays visible and actions can be reached and activated.</td></tr>
+    <tr><td class="id">FR-WSP-01</td><td>Let group members organize work in an active group workspace.</td><td>Members can add and move a board card. An ordinary member of another group cannot access the board. The community owner and delegated managers have scoped management access.</td></tr>
+  </tbody>
+</table>
+<p>The core demo starts with setup, invitation and group membership. Workspaces extend the experience after formation. Automated assignment based on answers remains future work because members without a group have yet to supply answers to the relevant type questions. Profiles of members under 18, which would be managed by a parent or guardian, remain outside the demo scope; NFR-PRV-01 therefore covers adult profiles only.</p>
+
+<h2>4. Traceability and design handoff</h2>
+<table>
+  <thead><tr><th style="width:22%">Requirement</th><th style="width:40%">Project decision or evidence</th><th>Next check</th></tr></thead>
+  <tbody>
+    <tr><td>FR-COM-01, FR-GRP-01</td><td>D-007, D-010, D-011 and D-015 define setup, naming and type questions.</td><td>Map the setup and creation flows to persisted records in Report 3.</td></tr>
+    <tr><td>FR-COM-02, FR-GRP-02</td><td>D-012 and the invite and group flows define access and admission.</td><td>Document sign-in return, approval and permission boundaries.</td></tr>
+    <tr><td>FR-GRP-03, FR-GRP-04</td><td>Rules K1 (one group per community) and K3 (group capacity) from the initial project specification define both limits.</td><td>Inspect transaction boundaries and exercise both concurrent join cases.</td></tr>
+    <tr><td>NFR-PRV-01, NFR-UX-01</td><td>D-017 and D-003 describe account-data separation and mobile-first design.</td><td>Test role boundaries, keyboard navigation and a narrow viewport.</td></tr>
+    <tr><td>FR-WSP-01</td><td>The group workflow describes the transition from group details to collaboration.</td><td>Verify the board with member, manager and unrelated member accounts.</td></tr>
+  </tbody>
+</table>
+<p class="note">D-numbers refer to entries in the team's decision log, where each decision is recorded with its rationale and date.</p>
+
+<h2>5. Standards</h2>
+<p>The requirements list adapts ISO/IEC/IEEE 29148:2018 by assigning stable IDs, recording user needs and specifying observable acceptance criteria. Report 3 maps these IDs to the design and Report 5 carries them into the test plan.</p>
+
+<h2 class="page-break">6. Tasks for the next two weeks</h2>
+<p class="period"><b>Planned work period</b> 14 to 27 October 2026</p>
+<table>
+  <thead><tr><th style="width:22%">Team member</th><th>Planned task</th><th style="width:27%">Expected output</th></tr></thead>
+  <tbody>
+    <tr><td>Mustafa Baltacı</td><td>Define responsibilities across the browser, Next.js and Supabase components. Record hosting and authentication decisions.</td><td>Component view and architecture decision note</td></tr>
+    <tr><td>Umut Berke Şenyayla</td><td>Map the Report 2 requirement IDs to the user flows, data model and access decisions in Report 3.</td><td>Requirements-to-design mapping table</td></tr>
+    <tr><td>Ezgi Sude Şeker</td><td>Design the standard and custom setup screens. Include sign-in after opening an invite, pending requests and full-group states in the flows.</td><td>Annotated interface flows</td></tr>
+    <tr><td>Ahmet Enes Çetinkaya</td><td>Model the relationships between membership and group records. Define transaction boundaries for capacity and one-group membership.</td><td>Data model and transaction boundary note</td></tr>
+    <tr><td>Yiğit Talha Dinç</td><td>List allowed and denied actions for visitors, members, leaders and managers. Detail the last-seat and simultaneous join scenarios.</td><td>Role-based acceptance matrix and concurrency scenarios</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report 3 - UX, Architecture and Data Design</title>
+<meta name="author" content="Flintstones">
+<link rel="stylesheet" href="style.css">
+<style>
+@page { @bottom-left { content: "Birarada - Flintstones | Report 3"; font: 8pt Arial, Helvetica, sans-serif; color: #000; } }
+</style>
+</head>
+<body>
+
+<p class="course-code">SEN0421</p>
+<p class="course-name">Software Development with Standards</p>
+<p class="group">Group Flintstones · Birarada</p>
+
+<h1>Report 3 - UX, Architecture and Data Design</h1>
+
+<div class="meta">
+  <p><b>Report date</b> <span>27 October 2026</span></p>
+  <p><b>Team</b> <span>Mustafa Baltacı (2000003318), Umut Berke Şenyayla (2000002240), Ezgi Sude Şeker (2100004840), Ahmet Enes Çetinkaya (2100005454), Yiğit Talha Dinç (2200005202)</span></p>
+</div>
+
+<h2>1. User journeys</h2>
+<table>
+  <thead><tr><th style="width:24%">Actor and entry point</th><th style="width:40%">Flow</th><th>Design outcome</th></tr></thead>
+  <tbody>
+    <tr><td>Organizer · setup wizard</td><td>Enter community details, choose standard or custom setup, configure group types, complete profile, preview and save.</td><td>One setup flow supports a quick default path and a configurable path.</td></tr>
+    <tr><td>Invitee · community link</td><td>Preview, sign in when joining, return to the invite and submit profile details.</td><td>Access policy determines whether membership is immediate or pending.</td></tr>
+    <tr><td>Participant · community space</td><td>Open group details, check available places, answer required questions and join or request a place.</td><td>Group admission and required answers are resolved when the member acts.</td></tr>
+    <tr><td>Group member · group details</td><td>Open an active workspace, such as the board, after joining.</td><td>The workspace is tied to the group and the caller's role.</td></tr>
+  </tbody>
+</table>
+
+<h2>2. Component view</h2>
+<div class="diagram">
+  <div class="box"><b>Browser</b>English and Turkish</div>
+  <div class="arrow">→</div>
+  <div class="box"><b>Next.js on Vercel</b>Pages and API routes</div>
+  <div class="arrow">→</div>
+  <div class="box"><b>Supabase</b>Auth and PostgreSQL</div>
+</div>
+<p>Next.js serves the interface and API. Public invite pages call a token-scoped preview function. Write routes check the session before calling a database function. Database functions and row-level security policies enforce data boundaries.</p>
+<p>Supabase Storage and Edge Functions support image handling and account deletion. Group notifications use a separate Resend integration. Delivery remains an acceptance item.</p>
+
+<h2>3. Data relationships</h2>
+<table>
+  <thead><tr><th style="width:30%">Entity</th><th>Relationship and invariant</th></tr></thead>
+  <tbody>
+    <tr><td>Community and community member</td><td>A community has many members. The pair of community ID and account user ID is unique. A membership has one nullable current group ID.</td></tr>
+    <tr><td>Group type and group</td><td>A community defines group types. Each group references a type that supplies capacity, naming and question rules.</td></tr>
+    <tr><td>Questions and answers</td><td>Shared questions are scoped to a type. A changed question with existing answers gets a new ID and prior answers retain the old ID.</td></tr>
+    <tr><td>Join requests and workspaces</td><td>A group request references a member and a group. Workspace items belong to the group and its selected workspace.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Access design</h2>
+<table>
+  <thead><tr><th style="width:22%">Actor</th><th style="width:40%">Read or preview</th><th>Representative write authority</th></tr></thead>
+  <tbody>
+    <tr><td>Visitor with a valid token</td><td>Scoped invite preview. Account email and stored member answers are excluded.</td><td>Sign-in is required to submit a join.</td></tr>
+    <tr><td>Community member</td><td>Community content and permitted profile answers. Active board access is scoped to group membership for ordinary members.</td><td>Create or join a group when eligible and use the group's active workspace.</td></tr>
+    <tr><td>Group leader</td><td>Own group's admission queue and workspace.</td><td>Review requests and manage lists or group admissions where authorized.</td></tr>
+    <tr><td>Community owner or delegated manager</td><td>Cross-group management within the assigned community.</td><td>Perform scoped group operations. Only the owner can grant or revoke the manager role.</td></tr>
+  </tbody>
+</table>
+
+<h2>5. Design decisions and requirements coverage</h2>
+<table>
+  <thead><tr><th style="width:24%">Requirements</th><th style="width:42%">Decision and rationale</th><th>Evidence</th></tr></thead>
+  <tbody>
+    <tr><td>FR-COM-01, FR-GRP-01</td><td>Share the setup data model across standard and custom paths. Type settings drive capacity, questions and naming for each group.</td><td>Setup and group creation API routes.</td></tr>
+    <tr><td>FR-COM-02, NFR-PRV-01</td><td>Use a token-scoped preview for invitation entry and a session for writes. Separate account identity from the community profile.</td><td>Invitation routes and migration <span class="path">20260926200014_restrict_group_invitation_preview.sql</span></td></tr>
+    <tr><td>FR-GRP-02 to FR-GRP-04</td><td>Check admission mode, capacity and current membership in database functions. The join and approval paths can use row locks when changing membership.</td><td>Join-request routes and migration <span class="path">20260926132854_group_join_requests.sql</span></td></tr>
+    <tr><td>FR-WSP-01</td><td>Use role checks and group-scoped policies for workspaces. Board list management is limited to the leader and authorized community management roles.</td><td>Board route and migration <span class="path">20260927191828_community_manager_role.sql</span></td></tr>
+    <tr><td>NFR-UX-01</td><td>Use the same routes across screen widths with layouts adapted to mobile and desktop.</td><td>Community and group creator CSS modules.</td></tr>
+  </tbody>
+</table>
+<p>Capacity and one-group membership still need concurrent tests across supported entry points. The manager assignment path checks capacity in source, and its behavior under simultaneous assignment and join requests remains open. Responsive layout is visible in the source. Keyboard and narrow-screen acceptance remain open.</p>
+
+<h2>6. Standards</h2>
+<p>The component, data and access views follow the software design description approach in IEEE 1016-2009, used as a course reference. The requirement IDs connect the design decisions to code evidence and acceptance checks.</p>
+
+<h2 class="page-break">7. Tasks for the next two weeks</h2>
+<p class="period"><b>Planned work period</b> 28 October to 10 November 2026</p>
+<table>
+  <thead><tr><th style="width:22%">Team member</th><th>Planned task</th><th style="width:27%">Expected output</th></tr></thead>
+  <tbody>
+    <tr><td>Mustafa Baltacı</td><td>Coordinate integration and deployment preparation. Record the package version, Git revision and relevant migrations for Report 4.</td><td>Release and deployment evidence list</td></tr>
+    <tr><td>Umut Berke Şenyayla</td><td>Map core requirements to API routes and screens. Flag behavior that still needs acceptance evidence.</td><td>Table linking requirements to code</td></tr>
+    <tr><td>Ezgi Sude Şeker</td><td>Connect the setup, invitation and group join screens. Check narrow-screen layout and keyboard focus in both languages.</td><td>Flow screens and interface check notes</td></tr>
+    <tr><td>Ahmet Enes Çetinkaya</td><td>Integrate group creation and join routes with database operations. Review capacity and one-group membership checks.</td><td>Integration changes and review notes</td></tr>
+    <tr><td>Yiğit Talha Dinç</td><td>Run basic checks for invalid invites and unauthenticated access. Plan test accounts and sample data for permission checks.</td><td>Basic check results and prioritized defect list</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

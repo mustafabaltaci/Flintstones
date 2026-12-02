@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report 1 - Project Proposal and Team Introduction</title>
+<meta name="author" content="Flintstones">
+<link rel="stylesheet" href="style.css">
+<style>
+@page { @bottom-left { content: "Birarada - Flintstones | Report 1"; font: 8pt Arial, Helvetica, sans-serif; color: #000; } }
+</style>
+</head>
+<body>
+
+<p class="course-code">SEN0421</p>
+<p class="course-name">Software Development with Standards</p>
+<p class="group">Group: Flintstones</p>
+
+<h1>Report 1 - Project Proposal and Team Introduction</h1>
+
+<div class="meta">
+  <p><b>Course</b> <span>Software Development with Standards</span></p>
+  <p><b>Project proposal</b> <span>Birarada - A community group-finding and team-formation platform</span></p>
+  <p><b>Team</b> <span>Flintstones</span></p>
+  <p><b>Report date</b> <span>29 September 2026</span></p>
+  <p><b>Members</b> <span>Mustafa Baltacı (2000003318), Umut Berke Şenyayla (2000002240), Ezgi Sude Şeker (2100004840), Ahmet Enes Çetinkaya (2100005454), Yiğit Talha Dinç (2200005202)</span></p>
+</div>
+
+<h2>1. Purpose of this report</h2>
+<p>This report introduces Birarada, the project idea proposed by the Flintstones team, its members, and their initial responsibilities. In the last week of September 2026 the team built an early interface prototype to explore the community setup and invitation ideas. The prototype is an exploration aid and has not been validated against requirements or users. The scope and working method below are therefore proposals for the semester, not evidence of a finished product. Requirements, architecture, the implementation that builds on this prototype, and testing will be produced and reported in later stages.</p>
+
+<h2>2. Project idea and problem framing</h2>
+<p>People forming teams around a course, event, or community may have to track participants across messaging groups, online forms, and spreadsheets. These tools may not provide one coherent flow for creating groups, viewing capacity, managing join requests, and keeping membership current. This problem statement is an assumption at this stage; short interviews or a survey with target users are proposed to validate it.</p>
+<p>Birarada is proposed as a mobile-first web application where a community organizer creates a community and shares an invitation link, while participants join, form their own groups, or join suitable groups. The product idea focuses on making community setup understandable and organizing group creation and joining for participants.</p>
+
+<p><b>Proposed target users</b></p>
+<table>
+  <thead><tr><th style="width:34%">User</th><th>Assumed need</th></tr></thead>
+  <tbody>
+    <tr><td>Community organizer</td><td>Start a community, invite participants, and define basic rules</td></tr>
+    <tr><td>Participant without a group</td><td>See existing groups and ways to join</td></tr>
+    <tr><td>Group founder/leader</td><td>Create a group, manage its capacity, and review join requests</td></tr>
+    <tr><td>Participant seeking a group</td><td>Understand joining conditions and join by request or invitation</td></tr>
+  </tbody>
+</table>
+<p>These user groups and needs are initial assumptions. They will be reviewed and updated during requirements work.</p>
+
+<h2>3. Proposed initial scope</h2>
+<p>The following core flows are proposed for initial investigation:</p>
+<ul>
+  <li>Create a community and let participants join through an invitation link</li>
+  <li>Collect the basic profile information required by a community</li>
+  <li>Create groups and show their capacity</li>
+  <li>Support open joining, leader approval, or invitation-based joining</li>
+  <li>Define the responsibilities of the community owner, group leader, and participant</li>
+  <li>Provide a web experience that works on phone screens</li>
+</ul>
+<p>This list is not a finalized MVP or requirements specification. Scope may be narrowed or updated after assessing user needs, semester timing, and technical feasibility. Payments, paid features, Discord notifications, and roommate/travel-partner matching are outside this initial proposal.</p>
+
+<h2>4. Team introduction and initial roles</h2>
+<table>
+  <thead><tr><th style="width:34%">Team member</th><th>Proposed initial role and responsibilities</th></tr></thead>
+  <tbody>
+    <tr><td>Mustafa Baltacı (2000003318), team lead</td><td>Team coordination and reporting schedule; coordinate architecture decisions; DevOps and release approach; follow integration and code review</td></tr>
+    <tr><td>Umut Berke Şenyayla (2000002240)</td><td>Research the problem and user needs; prepare user stories and requirements; plan acceptance criteria and user validation</td></tr>
+    <tr><td>Ezgi Sude Şeker (2100004840)</td><td>User flows and UX; lead interface design and frontend work</td></tr>
+    <tr><td>Ahmet Enes Çetinkaya (2100005454)</td><td>Application development and integration; coordinate code quality and testing approach</td></tr>
+    <tr><td>Yiğit Talha Dinç (2200005202)</td><td>Acceptance test scenarios, defect tracking and test evidence</td></tr>
+  </tbody>
+</table>
+<p>Roles are an initial division of work and may be updated together as the project plan and team capacity become clearer. All members are expected to take part in design, requirements reviews, and project decisions.</p>
+
+<h2>5. Relationship to the Software Development with Standards course</h2>
+<p>The team proposes connecting standards to project activities and reviewable outputs instead of only listing them as references. Relevant processes and guidance will be adapted to the scale of the project, and each report will describe the work performed and its evidence. This proposal is not a claim of full compliance with any standard. The editions and scope specified in the course syllabus or by the instructor take precedence.</p>
+<table>
+  <thead><tr><th style="width:30%">Course/standards area</th><th style="width:36%">Proposed use throughout the project</th><th>Example outputs/evidence</th></tr></thead>
+  <tbody>
+    <tr><td>Life-cycle and project processes - ISO/IEC/IEEE 12207</td><td>Plan semester goals, responsibilities, risks, and iterative work/review cycles</td><td>Project plan, task and risk records, period reviews</td></tr>
+    <tr><td>Requirements engineering - ISO/IEC/IEEE 29148</td><td>Turn user needs into clear, prioritized, verifiable requirements</td><td>Requirements list, user stories, acceptance criteria</td></tr>
+    <tr><td>Architecture description - IEEE 1016 and suitable UML views</td><td>Explain architecture decisions, components, data flows, and alternatives</td><td>Context/component diagrams, data model, decision records</td></tr>
+    <tr><td>Software testing - ISO/IEC/IEEE 29119 series</td><td>Create test scenarios and result records for important requirements</td><td>Test plan, scenarios, execution results, defect records</td></tr>
+    <tr><td>Product quality - ISO/IEC 25010</td><td>Select important quality attributes and define evaluation measures</td><td>Measures/findings for mobile usability, security/privacy, and maintainability</td></tr>
+    <tr><td>Coding and release practices</td><td>Apply team-selected formatting, review, and versioning rules</td><td>Repository rules, review records, release notes</td></tr>
+  </tbody>
+</table>
+<p>For this proposal, the ISO/IEC/IEEE 12207 life-cycle approach is suggested as an initial reference for project planning and defining team responsibilities. Later reports will connect other standards areas to relevant project outputs. Standard editions will be confirmed against course expectations.</p>
+
+<h2>6. Proposed semester and report plan</h2>
+<table>
+  <thead><tr><th style="width:10%">Report</th><th style="width:20%">Target period</th><th>Proposed focus</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Kickoff</td><td>Project proposal, problem assumption, target users, team, roles, initial scope, standards approach</td></tr>
+    <tr><td>2</td><td>Week 2</td><td>User needs, requirements, priorities, and acceptance criteria; ISO/IEC/IEEE 29148 guidance</td></tr>
+    <tr><td>3</td><td>Week 4</td><td>UX flows, architecture decisions, data model, and permissions; IEEE 1016 and suitable UML views</td></tr>
+    <tr><td>4</td><td>Week 6</td><td>Implementation approach, coding/review practices, and version evidence</td></tr>
+    <tr><td>5</td><td>Week 8 / final</td><td>Test approach and results, quality assessment, demo/user guide, and remaining work; ISO/IEC/IEEE 29119 and ISO/IEC 25010 context</td></tr>
+  </tbody>
+</table>
+<p>Weeks are an initial proposal; exact due dates will be set according to the course schedule. Each report period will record intended work, resulting outputs, open issues, and the next period's plan.</p>
+
+<h2>7. Initial risks to consider</h2>
+<table>
+  <thead><tr><th style="width:32%">Risk/open issue</th><th style="width:30%">Potential impact</th><th>Proposed initial response</th></tr></thead>
+  <tbody>
+    <tr><td>The problem assumption has not been validated with users</td><td>Scope may address the wrong need</td><td>Plan short interviews or a survey before requirements work</td></tr>
+    <tr><td>Proposed scope may exceed the semester schedule</td><td>Priority flows may remain incomplete</td><td>Prioritize the MVP during requirements work</td></tr>
+    <tr><td>Personal data and visibility needs are unclear</td><td>Privacy and trust may be missed in the design</td><td>Define necessary data and access roles before application design</td></tr>
+    <tr><td>Standard editions or report dates differ from course expectations</td><td>Deliverables may not match course criteria</td><td>Confirm with the syllabus and instructor's guidance</td></tr>
+  </tbody>
+</table>
+
+<h2 class="page-break">8. Tasks for the next two weeks</h2>
+<p class="period"><b>Planned work period</b> 30 September to 13 October 2026</p>
+<table>
+  <thead><tr><th style="width:22%">Team member</th><th>Planned task</th><th style="width:27%">Expected output</th></tr></thead>
+  <tbody>
+    <tr><td>Mustafa Baltacı</td><td>Define the boundaries of the first release and the team's priorities. Record open decisions and their owners.</td><td>Prioritized scope list and decision log</td></tr>
+    <tr><td>Umut Berke Şenyayla</td><td>Draft user interview questions. Turn organizer, participant and group leader needs into user stories and acceptance criteria.</td><td>Interview guide and Report 2 requirements list</td></tr>
+    <tr><td>Ezgi Sude Şeker</td><td>Sketch mobile-first flows for setting up a community, signing in from an invite link and joining a group.</td><td>Annotated screen and flow sketches</td></tr>
+    <tr><td>Ahmet Enes Çetinkaya</td><td>Review the technical feasibility of sign-in, invitations and capacity rules. Record constraints that affect requirements.</td><td>Technical constraints and risks note</td></tr>
+    <tr><td>Yiğit Talha Dinç</td><td>Draft acceptance scenarios for an invalid invite, a full group and an attempt to join a second group in the same community.</td><td>Acceptance scenarios with expected outcomes</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

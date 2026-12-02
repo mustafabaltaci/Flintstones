@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report 5 - Testing, Quality and Demo</title>
+<meta name="author" content="Flintstones">
+<link rel="stylesheet" href="style.css">
+<style>
+@page { @bottom-left { content: "Birarada - Flintstones | Report 5"; font: 8pt Arial, Helvetica, sans-serif; color: #000; } }
+</style>
+</head>
+<body>
+
+<p class="course-code">SEN0421</p>
+<p class="course-name">Software Development with Standards</p>
+<p class="group">Group Flintstones · Birarada</p>
+
+<h1>Report 5 - Testing, Quality and Demo</h1>
+
+<div class="meta">
+  <p><b>Report date</b> <span>28 November 2026</span></p>
+  <p><b>Team</b> <span>Mustafa Baltacı (2000003318), Umut Berke Şenyayla (2000002240), Ezgi Sude Şeker (2100004840), Ahmet Enes Çetinkaya (2100005454), Yiğit Talha Dinç (2200005202)</span></p>
+</div>
+
+<h2>1. Release under review</h2>
+<p>Birarada supports community setup, invitation and admission, group formation, and a shared task board. The current release also supports administrator-assisted placement, member departure, leadership handover, and permanent group or community deletion with role-based authorization.</p>
+<p>The reference source is commit <code>2b37e6e</code> in the team's GitHub repository, <code>github.com/mustafabaltaci/Flintstones</code>. Since Report 4 the application has moved from the Supabase-based prototype described there to the current application: Better Auth now handles sign-in, and Next.js routes reach PostgreSQL through PostgREST. The GitHub repository was created on 28 November 2026 with this application, so its history starts there; the prototype history cited in Report 4, including <code>bb312e9</code>, belongs to the earlier local repository. The local stack runs Next.js, Better Auth, PostgreSQL and PostgREST in Docker Compose. The public deployment is at <code>birarada.sigungames.com</code>. This report records the current release. Reports 1 to 4 describe the project at their respective milestones.</p>
+
+<h2>2. Executed checks</h2>
+<p>Checks were run on 28 November 2026. Browser and destructive scenarios used isolated test data. Hosted smoke checks exercised public routes and anonymous access.</p>
+<table>
+  <thead><tr><th style="width:22%">Check</th><th style="width:18%">Result / setting</th><th>Observed evidence</th></tr></thead>
+  <tbody>
+    <tr><td>T-01 Build and checks</td><td>Pass<br>Source checkout</td><td>Lint, type checking and the production build completed. Vitest reported 51 passing tests across five files. These unit tests cover the shared interface layer (theme, data adapter and navigation menu); Birarada's product rules were verified through the scenario checks below.</td></tr>
+    <tr><td>T-02 to T-05 Hosted smoke</td><td>Pass<br>Hosted prototype</td><td>Home, sign-in, terms and privacy returned 200. Anonymous community access redirected to sign-in, an unknown group invite returned 404, and anonymous deletion requests returned 401.</td></tr>
+    <tr><td>T-06 / T-07 Core membership</td><td>Pass<br>Clean local browser</td><td>Two accounts registered. The organizer created a standard open community and an open group. A second account accepted the invitation and joined the group.</td></tr>
+    <tr><td>T-10 Board workflow</td><td>Pass<br>Clean local browser</td><td>The organizer created a board and moved a card from To do to In progress. The second account saw the saved change.</td></tr>
+    <tr><td>T-13 Placement and departure</td><td>Pass<br>Isolated staging</td><td>Placement applied to eligible members, an ordinary member was denied administrator access, and a stale plan was rejected. Departure, owner removal and leadership handover were exercised.</td></tr>
+    <tr><td>T-14 Deletion</td><td>Pass<br>Isolated staging</td><td>Manager group deletion retained community memberships. Owner community deletion removed associated groups and boards and retained accounts. Unauthorized requests were denied and both confirmation dialogs worked at 390 CSS pixels.</td></tr>
+    <tr><td>T-15 Reproducible setup</td><td>Pass<br>Clean Docker stack</td><td>Docker Compose applied the schema to an empty database. After shutdown and restart, board records were preserved.</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Acceptance coverage and remaining checks</h2>
+<p>A passing run applies to the scenario and environment recorded above. The following cases remain outside that evidence.</p>
+<table>
+  <thead><tr><th style="width:24%">Requirement / test</th><th style="width:18%">Coverage</th><th>Outstanding evidence</th></tr></thead>
+  <tbody>
+    <tr><td>FR-COM-01/02<br>T-06 setup and invite</td><td>Core flow verified</td><td>Repeat with a custom community and approval-based admission. Check return to an invitation after sign-in.</td></tr>
+    <tr><td>FR-GRP-01/02<br>T-07 group admission</td><td>Open mode verified</td><td>Repeat with approval and invite-only group admission and verify required-answer enforcement.</td></tr>
+    <tr><td>FR-GRP-03/04<br>T-08 concurrency</td><td>Pending</td><td>Run simultaneous last-seat and two-group join attempts and verify the final membership records.</td></tr>
+    <tr><td>NFR-PRV-01<br>T-09 visibility</td><td>Access checks sampled</td><td>Complete the profile-answer visibility, email exposure and invite rotation checks across roles.</td></tr>
+    <tr><td>FR-WSP-01<br>T-10 group workspace</td><td>Shared board verified</td><td>Test access denial for an ordinary member of another group.</td></tr>
+    <tr><td>NFR-UX-01<br>T-11 mobile and keyboard</td><td>Dialogs verified at 390 px</td><td>Complete onboarding and group workflows at 360 CSS pixels and check keyboard navigation and visible focus.</td></tr>
+    <tr><td>T-12 email notifications</td><td>Outside demo verification</td><td>Inbox delivery of join-request and decision emails remains unverified for this release.</td></tr>
+  </tbody>
+</table>
+
+<h2>4. Quality assessment</h2>
+<p><b>Functional suitability.</b> Two users completed the core coordination workflow and observed shared board state. <b>Security.</b> The sampled scenarios covered anonymous access, placement authorization and deletion roles. <b>Interaction capability.</b> Mobile dialog behavior was exercised. <b>Maintainability.</b> Static checks, the unit tests and a repeatable clean build provide a baseline for future changes. Product rules such as capacity and admission are not yet covered by automated tests; adding them is the next maintainability step.</p>
+<p>The test record adapts ISO/IEC/IEEE 29119-2:2021 for recording test scenarios and outcomes. Quality is described using selected characteristics from ISO/IEC 25010:2023.</p>
+
+<h2>5. Demonstrate the release</h2>
+<p>Follow the repository quick start to run Birarada locally. Open <code>127.0.0.1:3000/sign-up</code>, create two sample accounts in separate browser sessions, and repeat T-06, T-07 and T-10. Use sample data for the full demonstration.</p>
+
+<h2>6. Submission recheck - 2 December 2026</h2>
+<p><b>Source.</b> GitHub source checkout <code>5ec5905</code>: frozen installation, lint and production build passed. Vitest reported 51 passing tests across five files. Type checking passed after the build generated Next.js types. The application code is unchanged from <code>2b37e6e</code>.</p>
+<p><b>Public routes on birarada.sigungames.com.</b> <code>/</code>, <code>/sign-in</code>, <code>/sign-up</code>, <code>/terms</code> and <code>/privacy</code> returned HTTP 200. <code>/login</code> and anonymous access to <code>/communities</code> redirected to <code>/sign-in</code>, and an unknown group invite returned 404. These results match the routes in the reviewed source. The signed-in flow on the hosted deployment was not rechecked on this date.</p>
+
+</body>
+</html>
